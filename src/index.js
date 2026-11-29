@@ -13,6 +13,7 @@
  */
 import { Innertube, Log } from 'youtubei.js/cf-worker';
 import { parseCookieInput, cookieNames } from './cookie.js';
+import { scrapeProbe, resetWatchConfig } from './scrape.js';
 
 Log.setLevel(Log.Level.ERROR);
 
@@ -807,6 +808,15 @@ export default {
 
       if (url.pathname === '/whoami') {
         return await handleWhoami(request, env);
+      }
+
+      if (url.pathname === '/scrape') {
+        const id =
+          parseVideoId(url.searchParams.get('id') || url.searchParams.get('v') || url.searchParams.get('url')) ||
+          'dQw4w9WgXcQ';
+        const force = url.searchParams.get('refresh') === '1';
+        if (force) resetWatchConfig();
+        return json(await scrapeProbe(id, { force }));
       }
 
       if (

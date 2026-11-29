@@ -216,6 +216,20 @@ Shows whether the Worker is authenticated, without leaking secrets: whether
 }
 ```
 
+### `GET /scrape?id=VIDEO_ID`
+
+Diagnostic only. Runs the "scrape the watch page" extractor (API key +
+`VISITOR_DATA` + `VISIONOS`/`ANDROID`/`IOS` client requests) that phone apps
+like Nuvio use for trailers. No PO token, no cookies.
+
+```bash
+curl "https://your-worker.workers.dev/scrape?id=dQw4w9WgXcQ&refresh=1"
+```
+
+It reports whether the watch page returned a bot/consent page and, per client,
+the playability status plus how many plain URLs / HLS were returned. Use it to
+tell "the technique is wrong" apart from "this IP is blocked".
+
 ---
 
 ## Troubleshooting: "Sign in to confirm you're not a bot"
