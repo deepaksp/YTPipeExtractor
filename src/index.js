@@ -16,8 +16,18 @@ import { Innertube, Log } from 'youtubei.js/cf-worker';
 Log.setLevel(Log.Level.ERROR);
 
 const DEFAULT_CLIENT = 'IOS';
-// Tried in order until one returns plain (non-cipher) URLs.
-const FALLBACK_CLIENTS = ['IOS', 'ANDROID_VR', 'ANDROID', 'TV', 'TV_SIMPLY', 'WEB'];
+// Ordered by how likely a client is to return plain (non-cipher) URLs. When a
+// client works, it is remembered for a while so later requests go straight to
+// it instead of re-trying the whole list.
+const FALLBACK_CLIENTS = [
+  'IOS',
+  'VISIONOS',
+  'ANDROID_VR',
+  'ANDROID',
+  'TV',
+  'WEB',
+];
+const CLIENT_CACHE_KEY = 'working-client';
 
 const CACHE_NAME = 'yt-stream-formats';
 const CACHE_ORIGIN = 'https://cache.yt-stream.internal';
@@ -64,6 +74,9 @@ function getInnertube(env) {
       enable_session_cache: true,
       po_token: env.PO_TOKEN || undefined,
       visitor_data: env.VISITOR_DATA || undefined,
+      // A signed-in cookie (SID/HSID/SSID/APISID/SAPISID) makes YouTube skip
+      // the "Sign in to confirm you're not a bot" check on datacenter IPs.
+      cookie: env.COOKIE || undefined,
     }).catch((err) => {
       innertubePromise = undefined;
       throw err;
@@ -161,7 +174,8 @@ function isAllowedHost(url) {
  */
 async function fetchInfo(env, id, preferredClient) {
   const yt = await getInnertube(env);
-  const order = [preferredClient, DEFAULT_CLIENT, ...FALLBACK_CLIENTS].filter(Boolean);
+  const remembered = preferredClient ? null : (await cacheGet(CLIENT_CACHE_KEY))?.client;
+  const order = [preferredClient, remembered, DEFAULT_CLIENT, ...FALLBACK_CLIENTS].filter(Boolean);
   const tried = new Set();
   const attempts = [];
   let best = null;
@@ -210,18 +224,30 @@ async function fetchInfo(env, id, preferredClient) {
         best = { info, client, score, hasDirect, hlsManifestUrl };
       }
 
+      // Stop as soon as a client gives both HLS and plain URLs. A client that
+      // only returns muxed URLs (e.g. ANDROID) is usable but does not give the
+      // best single link, so keep looking for one that also exposes HLS.
       if (hlsManifestUrl && hasDirect) break;
-      // For VOD, plain URLs are enough. For live, keep looking for HLS.
-      if (!isLive && hasDirect) break;
     } catch (err) {
       attempts.push(`${client}: ${err?.message || String(err)}`);
     }
   }
 
   if (!best) {
-    const error = new Error('No playable stream found for this video');
+    const blocked = attempts.some((a) => /LOGIN_REQUIRED|UNPLAYABLE|bot/i.test(a));
+    const error = new Error(
+      blocked
+        ? 'YouTube is blocking this Worker\'s IP ("Sign in to confirm you\'re not a bot"). ' +
+          'Set the COOKIE secret (a signed-in YouTube cookie) or a PO_TOKEN, then retry. ' +
+          'Diagnose which clients are allowed at /probe?id=' + id
+        : 'No playable stream found for this video'
+    );
     error.attempts = attempts;
     throw error;
+  }
+
+  if (!preferredClient) {
+    await cachePut(CLIENT_CACHE_KEY, { client: best.client }, 900);
   }
 
   // Live streams often only expose HLS on one client and adaptive URLs on
@@ -441,7 +467,8 @@ async function handleStream(request, env) {
 
   const id = parseVideoId(url.searchParams.get('id'));
   const itag = Number(url.searchParams.get('itag'));
-  const client = (url.searchParams.get('client') || DEFAULT_CLIENT).toUpperCase();
+  const explicitClient = url.searchParams.get('client');
+  const client = explicitClient ? explicitClient.toUpperCase() : null;
 
   if (!id) return json({ ok: false, error: 'Missing or invalid id' }, 400);
   if (!Number.isFinite(itag) || itag <= 0) {
@@ -538,6 +565,72 @@ async function handleHls(request, env) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* /probe - debug: which clients YouTube will talk to from this egress IP      */
+/* -------------------------------------------------------------------------- */
+
+const PROBE_CLIENTS = [
+  'IOS',
+  'VISIONOS',
+  'ANDROID_VR',
+  'ANDROID',
+  'TV',
+  'TV_SIMPLY',
+  'TV_EMBEDDED',
+  'WEB_EMBEDDED',
+  'MWEB',
+  'WEB',
+  'WEB_CREATOR',
+  'YTSTUDIO_ANDROID',
+  'YTMUSIC_ANDROID',
+  'YTKIDS',
+];
+
+async function handleProbe(request, env) {
+  const url = new URL(request.url);
+  const id =
+    parseVideoId(url.searchParams.get('id') || url.searchParams.get('v') || url.searchParams.get('url')) ||
+    'dQw4w9WgXcQ';
+
+  const requested = url.searchParams.get('clients');
+  const clients = requested
+    ? requested.split(',').map((c) => c.trim().toUpperCase()).filter(Boolean)
+    : PROBE_CLIENTS;
+
+  const yt = await getInnertube(env);
+  const results = [];
+
+  for (const client of clients) {
+    const started = Date.now();
+    try {
+      const info = await yt.getBasicInfo(id, { client });
+      const sd = info.streaming_data;
+      const formats = sd?.formats || [];
+      const adaptive = sd?.adaptive_formats || [];
+      const withUrl = [...formats, ...adaptive].filter((f) => f.url);
+
+      results.push({
+        client,
+        ms: Date.now() - started,
+        status: info.playability_status?.status ?? null,
+        reason: info.playability_status?.reason || null,
+        is_live: !!info.basic_info?.is_live,
+        title: info.basic_info?.title ?? null,
+        formats: formats.length,
+        adaptive: adaptive.length,
+        plain_urls: withUrl.length,
+        muxed_plain: formats.filter((f) => f.url && f.has_audio && f.has_video).map((f) => f.itag),
+        hls: !!sd?.hls_manifest_url,
+        dash: !!sd?.dash_manifest_url,
+      });
+    } catch (err) {
+      results.push({ client, ms: Date.now() - started, error: err?.message || String(err) });
+    }
+  }
+
+  return json({ ok: true, id, runtime: 'cloudflare-workers', results });
+}
+
+/* -------------------------------------------------------------------------- */
 /* /ip                                                                        */
 /* -------------------------------------------------------------------------- */
 
@@ -561,7 +654,7 @@ async function handleInfo(request, env) {
     );
   }
 
-  const requestedClient = (url.searchParams.get('client') || DEFAULT_CLIENT).toUpperCase();
+  const explicitClient = url.searchParams.get('client');
   const withProxy = url.searchParams.get('proxy') === '1';
   const {
     info,
@@ -569,7 +662,7 @@ async function handleInfo(request, env) {
     formats: rawFormats,
     adaptiveFormats: rawAdaptive,
     hlsManifestUrl,
-  } = await fetchInfo(env, id, requestedClient);
+  } = await fetchInfo(env, id, explicitClient ? explicitClient.toUpperCase() : null);
 
   const dashManifestUrl = info.streaming_data?.dash_manifest_url || null;
   const ctx = { origin: url.origin, id, client };
@@ -663,6 +756,10 @@ export default {
 
       if (url.pathname === '/health') {
         return json({ ok: true, runtime: 'cloudflare-workers', now: new Date().toISOString() });
+      }
+
+      if (url.pathname === '/probe') {
+        return await handleProbe(request, env);
       }
 
       if (

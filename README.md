@@ -148,6 +148,75 @@ Proxies an allow-listed `*.googlevideo.com` / `*.youtube.com` URL.
 
 Health check.
 
+### `GET /probe?id=VIDEO_ID`
+
+Debug endpoint. Tries every InnerTube client and reports, per client, the
+playability status and whether it returned plain URLs / HLS. Use it when `/ip`
+returns `LOGIN_REQUIRED`:
+
+```bash
+curl "https://your-worker.workers.dev/probe?id=dQw4w9WgXcQ"
+```
+
+---
+
+## Troubleshooting: "Sign in to confirm you're not a bot"
+
+Cloudflare Workers make all outbound requests from **Cloudflare's datacenter
+IPs**, which YouTube treats as bot traffic on every client
+(`IOS`, `ANDROID_VR`, `ANDROID`, `VISIONOS`, `TV`, `WEB` all return
+`LOGIN_REQUIRED`). It is not a bug in the code — the same build works from a
+residential IP, and fails from the edge.
+
+Fix it by giving the Worker a session YouTube trusts:
+
+### Option 1 - a signed-in cookie (works immediately)
+
+1. Sign in to YouTube in a browser. Prefer a **throwaway Google account** — do
+   not use your main account.
+2. Open DevTools → **Application → Cookies → `https://www.youtube.com`**.
+3. Copy the values of `SID`, `HSID`, `SSID`, `APISID`, and `SAPISID`.
+4. Build one header value:
+
+   ```
+   SID=...; HSID=...; SSID=...; APISID=...; SAPISID=...
+   ```
+
+5. Store it as a secret:
+
+   ```bash
+   npx wrangler secret put COOKIE
+   # or: Cloudflare dashboard -> Worker -> Settings -> Variables -> Add -> Secret
+   ```
+
+6. Call `/ip` again (no redeploy needed). Cookies typically stay valid for
+   months; re-run step 5 if they expire.
+
+> Caveat: automating a logged-in account can get that account flagged or
+> banned, and may violate YouTube's Terms of Service. The account only needs to
+> be able to watch the video — a fresh account works for public videos.
+
+### Option 2 - a PO token
+
+Set `PO_TOKEN` to a session-bound proof-of-origin token generated elsewhere
+(this build does not generate them, because Workers cannot run BotGuard's JS):
+
+```bash
+npx wrangler secret put PO_TOKEN
+```
+
+### Option 3 - diagnose first
+
+Run `/probe?id=VIDEO_ID` and check whether any client is allowed from your
+Worker's region. `VISIONOS` is tried second and is the most likely to pass.
+
+### What does not help
+
+- `?proxy=1` — it proxies the media bytes, but the InnerTube request still
+  comes from Cloudflare's IP.
+- Changing the Worker region or adding a custom domain.
+- Restarting or redeploying.
+
 ---
 
 ## Direct URLs (default) vs. proxied (`?proxy=1`)
@@ -197,7 +266,8 @@ Set these with `wrangler secret put NAME` or in `[vars]` in `wrangler.toml`:
 
 | Variable       | Description                                                             |
 | -------------- | ----------------------------------------------------------------------- |
-| `PO_TOKEN`     | Proof of Origin token. Helps with "Sign in to confirm you're not a bot". |
+| `COOKIE`       | Signed-in YouTube cookies. Fixes the datacenter-IP bot check (see below). |
+| `PO_TOKEN`     | Session-bound Proof of Origin token. Helps with bot checks.              |
 | `VISITOR_DATA` | Reuse a visitor data string.                                            |
 | `LANG`         | Language, default `en`.                                                 |
 | `REGION`       | Region, default `US`.                                                   |
@@ -209,14 +279,15 @@ Set these with `wrangler secret put NAME` or in `[vars]` in `wrangler.toml`:
 - Cloudflare Workers **cannot run `eval` / `new Function`**, so youtubei.js
   cannot decipher YouTube's obfuscated player JavaScript there.
 - Therefore the Worker asks for clients that return **plain signed URLs**
-  (`IOS`, `ANDROID_VR`, `ANDROID`, ...) instead of `signatureCipher` formats.
-  `IOS` is tried first because it provides both adaptive URLs and an HLS
-  manifest.
+  (`IOS`, `VISIONOS`, `ANDROID_VR`, `ANDROID`, `TV`, `WEB`) instead of
+  `signatureCipher` formats. `IOS` is tried first because it provides both
+  adaptive URLs and an HLS manifest; the first client that works is remembered
+  for 15 minutes.
 - `ANDROID_VR` returns direct adaptive URLs, but YouTube currently rejects its
-  muxed (audio+video) URLs with `403`, so the Worker does not recommend those.
-- Cloudflare's IP ranges are datacenter IPs, so YouTube may occasionally show
-  "Sign in to confirm you're not a bot" or return `UNPLAYABLE`. Supplying a
-  `PO_TOKEN` usually fixes this.
+  muxed (audio+v​ideo) URLs with `403`, so the Worker does not recommend those.
+- Cloudflare's IP ranges are datacenter IPs, so YouTube shows
+  "Sign in to confirm you're not a bot" on every client by default. Set the
+  `COOKIE` secret (see the troubleshooting section) to fix it.
 - Signed URLs expire after roughly 6 hours. The JSON includes `expires_at`.
 - Direct URLs are IP-bound; use `?proxy=1` if playback must work from any
   network, at the cost of Worker bandwidth for every segment.

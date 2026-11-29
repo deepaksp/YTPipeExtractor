@@ -6,11 +6,10 @@ compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
 # Optional settings. Add them under [vars] or as secrets:
+#   wrangler secret put COOKIE      (fixes "Sign in to confirm you're not a bot")
 #   wrangler secret put PO_TOKEN
 #   wrangler secret put VISITOR_DATA
 #
 # [vars]
 # LANG = "en"
 # REGION = "US"
-# PO_TOKEN = ""
-# VISITOR_DATA = ""
