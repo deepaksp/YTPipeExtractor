@@ -61,6 +61,15 @@ function json(data, status = 200) {
   });
 }
 
+function normalizeCookie(value) {
+  if (!value) return undefined;
+  const cookie = String(value)
+    .replace(/^\s*cookie:\s*/i, '')
+    .replace(/[\r\n]+/g, '; ')
+    .trim();
+  return cookie || undefined;
+}
+
 function getInnertube(env) {
   if (!innertubePromise) {
     innertubePromise = Innertube.create({
@@ -76,7 +85,7 @@ function getInnertube(env) {
       visitor_data: env.VISITOR_DATA || undefined,
       // A signed-in cookie (SID/HSID/SSID/APISID/SAPISID) makes YouTube skip
       // the "Sign in to confirm you're not a bot" check on datacenter IPs.
-      cookie: env.COOKIE || undefined,
+      cookie: normalizeCookie(env.COOKIE),
     }).catch((err) => {
       innertubePromise = undefined;
       throw err;

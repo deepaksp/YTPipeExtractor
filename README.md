@@ -198,12 +198,18 @@ Fix it by giving the Worker a session YouTube trusts:
 
 ### Option 2 - a PO token
 
-Set `PO_TOKEN` to a session-bound proof-of-origin token generated elsewhere
-(this build does not generate them, because Workers cannot run BotGuard's JS):
+`PO_TOKEN` is forwarded as `serviceIntegrityDimensions.poToken` in the player
+request. A token must be generated for the **same** `visitor_data` that the
+Worker uses, and it expires after several hours, so this is only practical if
+you can refresh it on a schedule:
 
 ```bash
+npx wrangler secret put VISITOR_DATA
 npx wrangler secret put PO_TOKEN
 ```
+
+Generating one requires running BotGuard in a JS runtime (Node with
+`bgutils-js`, a browser, etc.). Workers themselves cannot do it.
 
 ### Option 3 - diagnose first
 
@@ -267,7 +273,7 @@ Set these with `wrangler secret put NAME` or in `[vars]` in `wrangler.toml`:
 | Variable       | Description                                                             |
 | -------------- | ----------------------------------------------------------------------- |
 | `COOKIE`       | Signed-in YouTube cookies. Fixes the datacenter-IP bot check (see below). |
-| `PO_TOKEN`     | Session-bound Proof of Origin token. Helps with bot checks.              |
+| `PO_TOKEN`     | Session-bound Proof of Origin token. Must match `VISITOR_DATA`; expires. |
 | `VISITOR_DATA` | Reuse a visitor data string.                                            |
 | `LANG`         | Language, default `en`.                                                 |
 | `REGION`       | Region, default `US`.                                                   |
