@@ -1,0 +1,344 @@
+{
+  "updated_at": "2026-11-29T14:08:27.805Z",
+  "countries": {
+    "IN": {
+      "name": "India",
+      "channels": [
+        {
+          "name": "DD News",
+          "country": "IN",
+          "author": "DD News",
+          "channel_id": "UCKwucPzHZ7zCUIf7If-Wo1g",
+          "video_id": "qD6GkaU2lD0",
+          "title": "DD News LIVE Stream | News Update | Latest News | Top News | 24x7 News Channel",
+          "thumbnail": "https://i.ytimg.com/vi/qD6GkaU2lD0/hq720.jpg?v=69e1e755&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCFwS3AkIQ4pH72cL50ArlXFkMQmw",
+          "watch_url": "https://www.youtube.com/watch?v=qD6GkaU2lD0",
+          "viewers": 13748796,
+          "started": null
+        },
+        {
+          "name": "DD India",
+          "country": "IN",
+          "author": "DD India",
+          "channel_id": "UCGDQNvybfDDeGTf4GtigXaw",
+          "video_id": "9X37FfIrKio",
+          "title": "DD India 24x7 | Breaking News | International News |  Latest News Updates From Across The World",
+          "thumbnail": "https://i.ytimg.com/vi/9X37FfIrKio/hq720.jpg?v=6a2fa8d6&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBuH5kPbzOII8t8rl9es7RO5YwcyQ&usqp=CBQ",
+          "watch_url": "https://www.youtube.com/watch?v=9X37FfIrKio",
+          "viewers": 635079,
+          "started": null
+        },
+        {
+          "name": "Doordarshan National",
+          "country": "IN",
+          "author": "Doordarshan National",
+          "channel_id": "UCSjPe5kinQtwcyHcFJyyMfw",
+          "video_id": "M_Ahctdd38Y",
+          "title": "LIVE: PM Modi graces closing ceremony of Dr. Bhupen Hazarika’s Birth Centenary",
+          "thumbnail": "https://i.ytimg.com/vi/M_Ahctdd38Y/hq720.jpg?v=6b0bfcf4&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLArdBc5qbx5yEwuVgIQVqAuqInBiA",
+          "watch_url": "https://www.youtube.com/watch?v=M_Ahctdd38Y",
+          "viewers": 2265,
+          "started": null
+        },
+        {
+          "name": "Aaj Tak",
+          "country": "IN",
+          "author": "Aaj Tak",
+          "channel_id": "UCt4t-jeY85JegMlZ-E5UWtA",
+          "video_id": "uNXVfP5t8Kk",
+          "title": "Delimitation Bill News LIVE: Rahul Gandhi -Mallikarjun Kharge से मुलाकात के बाद Stalin का बड़ा बयान",
+          "thumbnail": "https://i.ytimg.com/vi/uNXVfP5t8Kk/hq720.jpg?v=6b0c20ae&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA5Ov41s0it3HUY851FohA5uDMKUA",
+          "watch_url": "https://www.youtube.com/watch?v=uNXVfP5t8Kk",
+          "viewers": 49152,
+          "started": null
+        },
+        {
+          "name": "NDTV 24x7",
+          "country": "IN",
+          "author": "NDTV",
+          "channel_id": "UCZFMm1mMw0F81Z37aaEzTUA",
+          "video_id": "tBcPXpg3Tbg",
+          "title": "NDTV LIVE: Delimitation Bill | Karthigai Deepam Row | UP Elections | PM Modi | Vijay TVK News",
+          "thumbnail": "https://i.ytimg.com/vi/tBcPXpg3Tbg/hq720.jpg?v=6b04129b&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAwu31xMNxonHi-eIV_Me124w2DLg",
+          "watch_url": "https://www.youtube.com/watch?v=tBcPXpg3Tbg",
+          "viewers": 398385,
+          "started": null
+        },
+        {
+          "name": "NDTV India",
+          "country": "IN",
+          "author": "NDTV India",
+          "channel_id": "UC9CYT9gSNLevX5ey2_6CK0Q",
+          "video_id": "MN8p-Vrn6G0",
+          "title": "NDTV India LIVE: NDTV Creators Manch 2026 | Parliament | Delimitation Bill | PM Modi | UP Election",
+          "thumbnail": "https://i.ytimg.com/vi/MN8p-Vrn6G0/hq720.jpg?v=69f966e9&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAj_zmdlZ_JEXc8BlCDPMLcg9MpUA",
+          "watch_url": "https://www.youtube.com/watch?v=MN8p-Vrn6G0",
+          "viewers": 535260750,
+          "started": null
+        },
+        {
+          "name": "India Today",
+          "country": "IN",
+          "author": "India Today",
+          "channel_id": "UCYPvAwZP8pZhSMW8qs7cVCw",
+          "video_id": "sYZtOFzM78M",
+          "title": "India Today LIVE: Delimitation Row | Congress-DMK Meet | Rahul Gandhi | Modi Govt | Spl Parl Session",
+          "thumbnail": "https://i.ytimg.com/vi/sYZtOFzM78M/hq720.jpg?v=6a1d8502&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLATTLorP5geu0Ov-yk_o6gJ-l0_fQ&usqp=CBQ",
+          "watch_url": "https://www.youtube.com/watch?v=sYZtOFzM78M",
+          "viewers": 128659851,
+          "started": null
+        },
+        {
+          "name": "Republic Bharat",
+          "country": "IN",
+          "author": "Republic Bharat",
+          "channel_id": "UC7wXt18f2iA3EDXeqAVuKng",
+          "video_id": "Hc3Oczvmx8Y",
+          "title": "Big Breaking on Delimitation Bill LIVE: DMK, NCP..NDA के साथ | PM Modi | Parliament Session | Delhi",
+          "thumbnail": "https://i.ytimg.com/vi/Hc3Oczvmx8Y/hq720.jpg?v=6b0b7cc6&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBoa-Kz-b1IdlKlO-9bslA8cTlVBQ",
+          "watch_url": "https://www.youtube.com/watch?v=Hc3Oczvmx8Y",
+          "viewers": 49072,
+          "started": null
+        },
+        {
+          "name": "Republic TV",
+          "country": "IN",
+          "author": "Republic World",
+          "channel_id": "UCwqusr8YDwM-3mEYTDeJHzw",
+          "video_id": "dbgQnNErACI",
+          "title": "Republic TV LIVE: November 29  2026 | Delimitation Bill | Karthigai Deepam Row I Trump On Tariff",
+          "thumbnail": "https://i.ytimg.com/vi/dbgQnNErACI/hqdefault.jpg?v=6b0b803b&sqp=CIzisNgG-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLB1xgkPdMN_6QAK0A2brRdqe7Qvog",
+          "watch_url": "https://www.youtube.com/watch?v=dbgQnNErACI",
+          "viewers": 48475,
+          "started": null
+        },
+        {
+          "name": "ABP News",
+          "country": "IN",
+          "author": "ABP NEWS",
+          "channel_id": "UCRWFSbif-RFENbBrSiez1DA",
+          "video_id": "nyd-xznCpJc",
+          "title": "ABP NEWS LIVE: Delimitation Bill | Parliament | DMK | Sharad Pawar | UP Election | Rahul Gandhi",
+          "thumbnail": "https://i.ytimg.com/vi/nyd-xznCpJc/hq720.jpg?v=6948dcd8&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDuKQz5vFFCaIuS6qci7NzmjK-0jw",
+          "watch_url": "https://www.youtube.com/watch?v=nyd-xznCpJc",
+          "viewers": 737577722,
+          "started": null
+        },
+        {
+          "name": "Zee News",
+          "country": "IN",
+          "author": "Zee News",
+          "channel_id": "UCIvaYmXn910QMdemBG3v1pQ",
+          "video_id": "gmmVZGPgmtk",
+          "title": "Delimitation Bill Big News LIVE: चेन्नई पहुंचे राहुल गांधी.. फिर जो हुआ सब हैरान! Congress | Stalin",
+          "thumbnail": "https://i.ytimg.com/vi/gmmVZGPgmtk/hq720.jpg?v=6b0c078a&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJDovOX_wMOCIqPsNgGGODqBCDgqAE=&rs=AOn4CLC-wyK0wcoMn5eoD_CHH6RI72e4IQ&usqp=CBU",
+          "watch_url": "https://www.youtube.com/watch?v=gmmVZGPgmtk",
+          "viewers": 10433,
+          "started": null
+        },
+        {
+          "name": "CNN-News18",
+          "country": "IN",
+          "author": "CNN-News18",
+          "channel_id": "UCef1-8eOpJgud7szVPlZQAQ",
+          "video_id": "rfDx1HMvXbQ",
+          "title": "CNN-News18 LIVE TV | Delimitation Showdown: INDIA Bloc Fails To Change Stalin’s Mind | DMK | BJP",
+          "thumbnail": "https://i.ytimg.com/vi/rfDx1HMvXbQ/hq720.jpg?v=6aff2d42&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCs9XO3qJhtEVfRffYkTcAFhqnPfw",
+          "watch_url": "https://www.youtube.com/watch?v=rfDx1HMvXbQ",
+          "viewers": 16629327,
+          "started": null
+        },
+        {
+          "name": "News18 India",
+          "country": "IN",
+          "author": "News18 India",
+          "channel_id": "UCPP3etACgdUWvizcES1dJ8Q",
+          "video_id": "Io-G_aiF8HA",
+          "title": "🔴 News18 India LIVE TV: PM Modi | Rahul Gandhi | Parliament | Delimitation Bill | India Alliance",
+          "thumbnail": "https://i.ytimg.com/vi/Io-G_aiF8HA/hq720.jpg?v=6b0b1af4&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDS9yBg0u8FFBdGudGa9sG43FfRaw",
+          "watch_url": "https://www.youtube.com/watch?v=Io-G_aiF8HA",
+          "viewers": 140814021,
+          "started": null
+        },
+        {
+          "name": "WION",
+          "country": "IN",
+          "author": "WION",
+          "channel_id": "UC_gUM8rL-Lrg6O3adPW9K1g",
+          "video_id": "vfszY1JYbMc",
+          "title": "WION LIVE News | World Latest English News | International News | Top English News | Live",
+          "thumbnail": "https://i.ytimg.com/vi/vfszY1JYbMc/hq720.jpg?v=68899881&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDwMK134QB_x9saqnswZWHbhcHTPQ",
+          "watch_url": "https://www.youtube.com/watch?v=vfszY1JYbMc",
+          "viewers": 14985105,
+          "started": null
+        },
+        {
+          "name": "Firstpost",
+          "country": "IN",
+          "author": "Firstpost",
+          "channel_id": "UCz8QaiQxApLq8sLNcszYyJw",
+          "video_id": "uo8SlIinehg",
+          "title": "US IRAN WAR LIVE: US Aircraft Shot Down? Iran's Missile Claims Raise Fresh Alarm",
+          "thumbnail": "https://i.ytimg.com/vi/uo8SlIinehg/hq720.jpg?v=6b0b8723&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDKivZ0H5zT5CazkGgHPrgrOgnQ1g",
+          "watch_url": "https://www.youtube.com/watch?v=uo8SlIinehg",
+          "viewers": 53878,
+          "started": null
+        },
+        {
+          "name": "Sansad TV",
+          "country": "IN",
+          "author": "Sansad TV",
+          "channel_id": "UCISgnSNwqQ2i8lhCun3KtQg",
+          "video_id": "fXlNWqFc6q8",
+          "title": "Sansad TV 1 | LIVE | Lok Sabha",
+          "thumbnail": "https://i.ytimg.com/vi/fXlNWqFc6q8/hqdefault.jpg?v=6adf9133&sqp=CIzisNgG-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLB1irzlw4fwpwbjDW8R-k3Dz0gPuw",
+          "watch_url": "https://www.youtube.com/watch?v=fXlNWqFc6q8",
+          "viewers": 112532,
+          "started": null
+        },
+        {
+          "name": "Zee Business",
+          "country": "IN",
+          "author": "Zee Business",
+          "channel_id": "UCkXopQ3ubd-rnXnStZqCl2w",
+          "video_id": "dvqH-pM6gA4",
+          "title": "Zee Business 24x7 Live | Share Market Live Updates | Stock Market News | Zee Biz",
+          "thumbnail": "https://i.ytimg.com/vi/dvqH-pM6gA4/hq720.jpg?v=6b08d6e0&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDKlKhSLN637alU1WqmtL22zVJjYQ",
+          "watch_url": "https://www.youtube.com/watch?v=dvqH-pM6gA4",
+          "viewers": 161470,
+          "started": null
+        }
+      ]
+    },
+    "US": {
+      "name": "USA",
+      "channels": [
+        {
+          "name": "ABC News Live",
+          "country": "US",
+          "author": "ABC News",
+          "channel_id": "UCBi2mrWuNuyYy4gbM6fU18Q",
+          "video_id": "KQhNZQ_Uag8",
+          "title": "LIVE: ABC News Live - 24/7 news, context and analysis",
+          "thumbnail": "https://i.ytimg.com/vi/KQhNZQ_Uag8/hq720.jpg?v=6adc223c&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJDovOX_wMOCLzE8NYGGODqBCDgqAE=&rs=AOn4CLBRZ7kCB8loHbQczdoZdM6LzDnCMw&usqp=CBU",
+          "watch_url": "https://www.youtube.com/watch?v=KQhNZQ_Uag8",
+          "viewers": 2116591,
+          "started": null
+        },
+        {
+          "name": "NBC News NOW",
+          "country": "US",
+          "author": "NBC News",
+          "channel_id": "UCeY0bbntWzzVIaj2z3QigXg",
+          "video_id": "0vNukUbpBbU",
+          "title": "LIVE: NBC News NOW",
+          "thumbnail": "https://i.ytimg.com/vi/0vNukUbpBbU/hq720.jpg?v=6b0a0b27&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCZrayKCDef8a5UrXBJ-0ZzkcUg1A",
+          "watch_url": "https://www.youtube.com/watch?v=0vNukUbpBbU",
+          "viewers": 183578,
+          "started": null
+        },
+        {
+          "name": "LiveNOW from FOX",
+          "country": "US",
+          "author": "LiveNOW from FOX",
+          "channel_id": "UCJg9wBPyKMNA5sRDnvzmkdg",
+          "video_id": "C96oohpWBGw",
+          "title": "LIVE NEWS: LiveNOW FOX 24/7 LIVE STREAM",
+          "thumbnail": "https://i.ytimg.com/vi/C96oohpWBGw/hq720.jpg?v=69b34353&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBuNk-VpqVYeKpBXvXQWM2FA7CPoA",
+          "watch_url": "https://www.youtube.com/watch?v=C96oohpWBGw",
+          "viewers": 14042334,
+          "started": null
+        },
+        {
+          "name": "Bloomberg Television",
+          "country": "US",
+          "author": "Bloomberg Television",
+          "channel_id": "UCIALMKvObZNtJ6AmdCLP7Lg",
+          "video_id": "QB5BNdBFujE",
+          "title": "Bloomberg Business News Live",
+          "thumbnail": "https://i.ytimg.com/vi/QB5BNdBFujE/hq720.jpg?v=6a2e8319&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3MNxkSkcjhXFtA4PVp-GUqq4ETg",
+          "watch_url": "https://www.youtube.com/watch?v=QB5BNdBFujE",
+          "viewers": 23584359,
+          "started": null
+        },
+        {
+          "name": "CNBC Marathon",
+          "country": "US",
+          "author": "CNBC",
+          "channel_id": "UCvJJ_dzjViJCoLf5uKUTwoA",
+          "video_id": "9NyxcX3rhQs",
+          "title": "LIVE: CNBC Marathon - Documentaries and deep dives 24/7",
+          "thumbnail": "https://i.ytimg.com/vi/9NyxcX3rhQs/hq720.jpg?v=693d70bd&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDT_rSbwS9jJkXsAQWUx_U-nacIow",
+          "watch_url": "https://www.youtube.com/watch?v=9NyxcX3rhQs",
+          "viewers": 7634329,
+          "started": null
+        },
+        {
+          "name": "NASA TV",
+          "country": "US",
+          "author": "NASA",
+          "channel_id": "UCLA_DiR1FfKNvjuUpBHmylQ",
+          "video_id": "M3HKLzjvKPc",
+          "title": "Live Video from the International Space Station (Official NASA Stream)",
+          "thumbnail": "https://i.ytimg.com/vi/M3HKLzjvKPc/hq720.jpg?v=6a6b4e0d&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBLn1QaPI9Bk9bZ85XnqUjQJxlW6A",
+          "watch_url": "https://www.youtube.com/watch?v=M3HKLzjvKPc",
+          "viewers": 1923083,
+          "started": null
+        },
+        {
+          "name": "Al Jazeera English",
+          "country": "US",
+          "author": "Al Jazeera English",
+          "channel_id": "UCNye-wNBqNL5ZzHSJj3l8Bg",
+          "video_id": "gCNeDWCI0vo",
+          "title": "🔴 Al Jazeera English | Live",
+          "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hq720.jpg?v=640a78c8&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLASzi7CQ8F4A-K38gFruh7a8GC7mg",
+          "watch_url": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
+          "viewers": 711263217,
+          "started": null
+        },
+        {
+          "name": "Fox Weather",
+          "country": "US",
+          "author": "FOX Weather",
+          "channel_id": "UC1FbPiXx59_ltnFVx7IxWow",
+          "video_id": "wt6SIE7BXS8",
+          "title": "Watch FOX Weather Channel Live Stream: Tracking Breaking Weather News, Local and National Forecasts",
+          "thumbnail": "https://i.ytimg.com/vi/wt6SIE7BXS8/hq720.jpg?v=68ac21dc&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDegUFLhGhySbTgp0G2_iu0MenFrA",
+          "watch_url": "https://www.youtube.com/watch?v=wt6SIE7BXS8",
+          "viewers": 26879703,
+          "started": null
+        }
+      ]
+    },
+    "UK": {
+      "name": "United Kingdom",
+      "channels": [
+        {
+          "name": "Sky News",
+          "country": "UK",
+          "author": "Sky News",
+          "channel_id": "UCoMdktPbSTixAyNGwb-UYkQ",
+          "video_id": "53SxFKpbKDE",
+          "title": "Watch Sky News live",
+          "thumbnail": "https://i.ytimg.com/vi/53SxFKpbKDE/hq720.jpg?v=6ae1adaa&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAi1rQU1btTIInZljM-Kuo_X5xGcQ",
+          "watch_url": "https://www.youtube.com/watch?v=53SxFKpbKDE",
+          "viewers": 2413815,
+          "started": null
+        },
+        {
+          "name": "TalkTV",
+          "country": "UK",
+          "author": "TalkTV",
+          "channel_id": "UCm0yTweyAa0PwEIp0l3N_gA",
+          "video_id": "DFYaNjzI1aI",
+          "title": "LIVE: Talk 24/7",
+          "thumbnail": "https://i.ytimg.com/vi/DFYaNjzI1aI/hq720.jpg?v=662ccb08&sqp=CIzisNgG-oaymwEhCIAFEOgCSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAZSklbRYkvcjxgmslCcn1QPMT3Lg",
+          "watch_url": "https://www.youtube.com/watch?v=DFYaNjzI1aI",
+          "viewers": 47509639,
+          "started": null
+        }
+      ]
+    }
+  }
+}

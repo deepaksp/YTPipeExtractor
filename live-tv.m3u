@@ -1,0 +1,55 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="yt.aaj-tak" tvg-name="Aaj Tak" group-title="News" external-source="YT",Aaj Tak
+https://www.youtube.com/watch?v=uNXVfP5t8Kk
+#EXTINF:-1 tvg-id="yt.abc-news-live" tvg-name="ABC News Live" group-title="News" external-source="YT",ABC News Live
+https://www.youtube.com/watch?v=KQhNZQ_Uag8
+#EXTINF:-1 tvg-id="yt.abp-news" tvg-name="ABP News" group-title="News" external-source="YT",ABP News
+https://www.youtube.com/watch?v=nyd-xznCpJc
+#EXTINF:-1 tvg-id="yt.al-jazeera-english" tvg-name="Al Jazeera English" group-title="News" external-source="YT",Al Jazeera English
+https://www.youtube.com/watch?v=gCNeDWCI0vo
+#EXTINF:-1 tvg-id="yt.cnn-news18" tvg-name="CNN-News18" group-title="News" external-source="YT",CNN-News18
+https://www.youtube.com/watch?v=rfDx1HMvXbQ
+#EXTINF:-1 tvg-id="yt.dd-india" tvg-name="DD India" group-title="News" external-source="YT",DD India
+https://www.youtube.com/watch?v=9X37FfIrKio
+#EXTINF:-1 tvg-id="yt.dd-news" tvg-name="DD News" group-title="News" external-source="YT",DD News
+https://www.youtube.com/watch?v=qD6GkaU2lD0
+#EXTINF:-1 tvg-id="yt.firstpost" tvg-name="Firstpost" group-title="News" external-source="YT",Firstpost
+https://www.youtube.com/watch?v=uo8SlIinehg
+#EXTINF:-1 tvg-id="yt.india-today" tvg-name="India Today" group-title="News" external-source="YT",India Today
+https://www.youtube.com/watch?v=sYZtOFzM78M
+#EXTINF:-1 tvg-id="yt.livenow-from-fox" tvg-name="LiveNOW from FOX" group-title="News" external-source="YT",LiveNOW from FOX
+https://www.youtube.com/watch?v=C96oohpWBGw
+#EXTINF:-1 tvg-id="yt.nbc-news-now" tvg-name="NBC News NOW" group-title="News" external-source="YT",NBC News NOW
+https://www.youtube.com/watch?v=0vNukUbpBbU
+#EXTINF:-1 tvg-id="yt.ndtv-24x7" tvg-name="NDTV 24x7" group-title="News" external-source="YT",NDTV 24x7
+https://www.youtube.com/watch?v=tBcPXpg3Tbg
+#EXTINF:-1 tvg-id="yt.ndtv-india" tvg-name="NDTV India" group-title="News" external-source="YT",NDTV India
+https://www.youtube.com/watch?v=MN8p-Vrn6G0
+#EXTINF:-1 tvg-id="yt.news18-india" tvg-name="News18 India" group-title="News" external-source="YT",News18 India
+https://www.youtube.com/watch?v=Io-G_aiF8HA
+#EXTINF:-1 tvg-id="yt.republic-bharat" tvg-name="Republic Bharat" group-title="News" external-source="YT",Republic Bharat
+https://www.youtube.com/watch?v=Hc3Oczvmx8Y
+#EXTINF:-1 tvg-id="yt.republic-tv" tvg-name="Republic TV" group-title="News" external-source="YT",Republic TV
+https://www.youtube.com/watch?v=dbgQnNErACI
+#EXTINF:-1 tvg-id="yt.sansad-tv" tvg-name="Sansad TV" group-title="News" external-source="YT",Sansad TV
+https://www.youtube.com/watch?v=fXlNWqFc6q8
+#EXTINF:-1 tvg-id="yt.sky-news" tvg-name="Sky News" group-title="News" external-source="YT",Sky News
+https://www.youtube.com/watch?v=53SxFKpbKDE
+#EXTINF:-1 tvg-id="yt.talktv" tvg-name="TalkTV" group-title="News" external-source="YT",TalkTV
+https://www.youtube.com/watch?v=DFYaNjzI1aI
+#EXTINF:-1 tvg-id="yt.wion" tvg-name="WION" group-title="News" external-source="YT",WION
+https://www.youtube.com/watch?v=vfszY1JYbMc
+#EXTINF:-1 tvg-id="yt.zee-news" tvg-name="Zee News" group-title="News" external-source="YT",Zee News
+https://www.youtube.com/watch?v=gmmVZGPgmtk
+#EXTINF:-1 tvg-id="yt.bloomberg-television" tvg-name="Bloomberg Television" group-title="Business" external-source="YT",Bloomberg Television
+https://www.youtube.com/watch?v=QB5BNdBFujE
+#EXTINF:-1 tvg-id="yt.cnbc-marathon" tvg-name="CNBC Marathon" group-title="Business" external-source="YT",CNBC Marathon
+https://www.youtube.com/watch?v=9NyxcX3rhQs
+#EXTINF:-1 tvg-id="yt.zee-business" tvg-name="Zee Business" group-title="Business" external-source="YT",Zee Business
+https://www.youtube.com/watch?v=dvqH-pM6gA4
+#EXTINF:-1 tvg-id="yt.fox-weather" tvg-name="Fox Weather" group-title="Weather" external-source="YT",Fox Weather
+https://www.youtube.com/watch?v=wt6SIE7BXS8
+#EXTINF:-1 tvg-id="yt.nasa-tv" tvg-name="NASA TV" group-title="Science" external-source="YT",NASA TV
+https://www.youtube.com/watch?v=M3HKLzjvKPc
+#EXTINF:-1 tvg-id="yt.doordarshan-national" tvg-name="Doordarshan National" group-title="Entertainment" external-source="YT",Doordarshan National
+https://www.youtube.com/watch?v=M_Ahctdd38Y

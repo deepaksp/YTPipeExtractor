@@ -65,6 +65,49 @@ It works in a browser, `<video>`, VLC, mpv, ffmpeg, etc.
 
 ---
 
+## Live TV channels (`live-tv.m3u`)
+
+`data/live-tv.json` + `live-tv.m3u` are a curated, verified list of 24/7 YouTube
+live TV channels for **India, USA and UK** (news, business, sports, weather),
+resolved from the broadcasters' own channels rather than copied from a stale
+playlist.
+
+```m3u
+#EXTM3U
+#EXTINF:-1 tvg-id="yt.sky-news" tvg-name="Sky News" group-title="News" external-source="YT",Sky News
+https://www.youtube.com/watch?v=VIDEO_ID
+```
+
+- `tvg-id` is `yt.<slug>`, stable across rebuilds.
+- `group-title` is the category (`News`, `Business`, `Sports`, ...).
+- `external-source="YT"` marks the entry for Kodi / IPTV Simple's YouTube
+  resolver.
+- The URL is the plain YouTube watch URL; feed it to `/ip?id=<video_id>` (or
+  `/hls?u=`) to get a playable stream.
+
+Regenerate the list (channels change their live video IDs constantly):
+
+```bash
+npm run live-tv     # node scripts/build-live-tv.mjs  -> data + m3u
+npm run live-tv:m3u # node scripts/render-m3u.mjs    -> m3u only, from the JSON
+```
+
+`build-live-tv.mjs` checks each candidate stream and confirms it is currently
+live, so rerun it whenever channels rotate their stream IDs (most news channels
+do this daily).
+
+Notes:
+
+- Live video IDs are temporary. A channel's 24/7 stream gets a new ID every
+  time it restarts, so a generated playlist has a short shelf life by design.
+- Some broadcasters (BBC News, ITV, Channel 4, LBC, GB News) geo-block their
+  YouTube live streams. They only appear in the list if the machine running the
+  script is in an allowed region.
+- `tvg-id` is derived from the channel name (`yt.<slug>`); edit
+  `scripts/render-m3u.mjs` if you need fixed IDs.
+
+---
+
 ## Deploy
 
 ### Option A - one click (Deploy to Cloudflare button)
