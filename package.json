@@ -10,7 +10,8 @@
     "build": "wrangler deploy --dry-run --outdir=dist",
     "build:single": "esbuild src/index.js --bundle --minify --format=esm --platform=neutral --target=es2022 --outfile=dist/worker.js",
     "live-tv": "node scripts/build-live-tv.mjs",
-    "live-tv:m3u": "node scripts/render-m3u.mjs"
+    "live-tv:m3u": "node scripts/render-m3u.mjs",
+    "test": "node scripts/test-cookie.mjs"
   },
   "dependencies": {
     "youtubei.js": "^18.3.0"

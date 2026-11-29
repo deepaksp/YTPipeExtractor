@@ -12,6 +12,7 @@
  *   GET /stream?u=<url>     -> proxies an allow-listed googlevideo URL
  */
 import { Innertube, Log } from 'youtubei.js/cf-worker';
+import { parseCookieInput, cookieNames } from './cookie.js';
 
 Log.setLevel(Log.Level.ERROR);
 
@@ -61,15 +62,12 @@ function json(data, status = 200) {
   });
 }
 
-function normalizeCookie(value) {
-  if (!value) return undefined;
-  const cookie = String(value)
-    .replace(/^\s*cookie:\s*/i, '')
-    .replace(/[\r\n]+/g, '; ')
-    .trim();
-  return cookie || undefined;
-}
-
+/**
+ * Accepts a cookie in any of the usual shapes so it can be pasted as-is:
+ *   - header string:  SID=...; HSID=...; SSID=...
+ *   - browser JSON:   [{"name":"SID","value":"..."}, ...]  (any cookie export)
+ *   - Netscape file:  .youtube.com  TRUE  /  TRUE  <exp>  SID  <value>
+ */
 function getInnertube(env) {
   if (!innertubePromise) {
     innertubePromise = Innertube.create({
@@ -85,7 +83,7 @@ function getInnertube(env) {
       visitor_data: env.VISITOR_DATA || undefined,
       // A signed-in cookie (SID/HSID/SSID/APISID/SAPISID) makes YouTube skip
       // the "Sign in to confirm you're not a bot" check on datacenter IPs.
-      cookie: normalizeCookie(env.COOKIE),
+      cookie: parseCookieInput(env.COOKIE),
     }).catch((err) => {
       innertubePromise = undefined;
       throw err;
@@ -640,6 +638,42 @@ async function handleProbe(request, env) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* /whoami - is the Worker authenticated? (no secret values are returned)      */
+/* -------------------------------------------------------------------------- */
+
+async function handleWhoami(request, env) {
+  const cookie = parseCookieInput(env.COOKIE);
+  const result = {
+    ok: true,
+    runtime: 'cloudflare-workers',
+    has_cookie: !!cookie,
+    cookie_names: cookieNames(cookie),
+    has_po_token: !!env.PO_TOKEN,
+    has_visitor_data: !!env.VISITOR_DATA,
+    logged_in: false,
+    canary: null,
+  };
+
+  try {
+    const yt = await getInnertube(env);
+    result.logged_in = !!yt.session?.logged_in;
+
+    const info = await yt.getBasicInfo('dQw4w9WgXcQ', { client: 'IOS' });
+    result.canary = {
+      status: info.playability_status?.status ?? null,
+      reason: info.playability_status?.reason || null,
+      formats: (info.streaming_data?.formats ?? []).length,
+      adaptive: (info.streaming_data?.adaptive_formats ?? []).length,
+      hls: !!info.streaming_data?.hls_manifest_url,
+    };
+  } catch (err) {
+    result.canary = { error: err?.message || String(err) };
+  }
+
+  return json(result);
+}
+
+/* -------------------------------------------------------------------------- */
 /* /ip                                                                        */
 /* -------------------------------------------------------------------------- */
 
@@ -769,6 +803,10 @@ export default {
 
       if (url.pathname === '/probe') {
         return await handleProbe(request, env);
+      }
+
+      if (url.pathname === '/whoami') {
+        return await handleWhoami(request, env);
       }
 
       if (

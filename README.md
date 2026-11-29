@@ -201,6 +201,21 @@ returns `LOGIN_REQUIRED`:
 curl "https://your-worker.workers.dev/probe?id=dQw4w9WgXcQ"
 ```
 
+### `GET /whoami`
+
+Shows whether the Worker is authenticated, without leaking secrets: whether
+`COOKIE` / `PO_TOKEN` / `VISITOR_DATA` are set, the cookie names it parsed,
+`logged_in`, and a canary `/player` check.
+
+```json
+{
+  "has_cookie": true,
+  "cookie_names": ["SID", "HSID", "SSID", "APISID", "SAPISID"],
+  "logged_in": true,
+  "canary": { "status": "OK", "adaptive": 24, "hls": true }
+}
+```
+
 ---
 
 ## Troubleshooting: "Sign in to confirm you're not a bot"
@@ -215,25 +230,54 @@ Fix it by giving the Worker a session YouTube trusts:
 
 ### Option 1 - a signed-in cookie (works immediately)
 
-1. Sign in to YouTube in a browser. Prefer a **throwaway Google account** — do
-   not use your main account.
-2. Open DevTools → **Application → Cookies → `https://www.youtube.com`**.
-3. Copy the values of `SID`, `HSID`, `SSID`, `APISID`, and `SAPISID`.
-4. Build one header value:
+`COOKIE` accepts any of these, so you can paste an export as-is:
 
-   ```
-   SID=...; HSID=...; SSID=...; APISID=...; SAPISID=...
+| Shape | Example |
+| --- | --- |
+| header string | `SID=...; HSID=...; SSID=...` |
+| browser JSON export | `[{"name":"SID","value":"..."}, ...]` |
+| Netscape `cookies.txt` | `#HttpOnly_.youtube.com\tTRUE\t/\tTRUE\t...\tSID\t...` |
+
+#### Easiest: copy the request as cURL
+
+`SID` is `HttpOnly`, so `document.cookie` does not contain it. The reliable way:
+
+1. Sign in to YouTube (prefer a **throwaway Google account**).
+2. DevTools → **Network** → filter `youtubei/v1/player` → reload the page.
+3. Right-click that request → **Copy → Copy as cURL (bash)**.
+4. Save it to `curl.txt` and run:
+
+   ```bash
+   node scripts/cookie-from-curl.mjs curl.txt
    ```
 
-5. Store it as a secret:
+   It prints the cookie string and warns you if the request was not signed in.
+
+5. Store it:
 
    ```bash
    npx wrangler secret put COOKIE
-   # or: Cloudflare dashboard -> Worker -> Settings -> Variables -> Add -> Secret
    ```
 
-6. Call `/ip` again (no redeploy needed). Cookies typically stay valid for
-   months; re-run step 5 if they expire.
+   Or dashboard → Worker → **Settings → Variables and Secrets → Add → Secret**.
+
+#### Or copy the five values by hand
+
+DevTools → **Application → Cookies → `https://www.youtube.com`**, copy `SID`,
+`HSID`, `SSID`, `APISID`, `SAPISID` and join them:
+
+```
+SID=...; HSID=...; SSID=...; APISID=...; SAPISID=...
+```
+
+#### Verify it worked
+
+```bash
+curl "https://your-worker.workers.dev/whoami"
+```
+
+Look for `"has_cookie": true`, `"logged_in": true`, and `"canary": {"status": "OK"}`.
+Cookie names are listed; values are never returned.
 
 > Caveat: automating a logged-in account can get that account flagged or
 > banned, and may violate YouTube's Terms of Service. The account only needs to
