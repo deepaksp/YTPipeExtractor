@@ -1,0 +1,16 @@
+name = "youtube-stream-worker"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+# youtubei.js' cf-worker bundle imports node:module (via fflate), so node
+# compatibility is required even though the code itself is web-standard.
+compatibility_flags = ["nodejs_compat"]
+
+# Optional settings. Add them under [vars] or as secrets:
+#   wrangler secret put PO_TOKEN
+#   wrangler secret put VISITOR_DATA
+#
+# [vars]
+# LANG = "en"
+# REGION = "US"
+# PO_TOKEN = ""
+# VISITOR_DATA = ""

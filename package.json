@@ -1,0 +1,20 @@
+{
+  "name": "youtube-stream-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that returns YouTube stream links as JSON using youtubei.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler deploy --dry-run --outdir=dist",
+    "build:single": "esbuild src/index.js --bundle --minify --format=esm --platform=neutral --target=es2022 --outfile=dist/worker.js"
+  },
+  "dependencies": {
+    "youtubei.js": "^18.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "wrangler": "^4.169.1"
+  }
+}
