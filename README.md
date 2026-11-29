@@ -1,5 +1,9 @@
 # YouTube Stream Worker
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/deepaksp/YTPipeExtractor)
+
+**[Deploy to Cloudflare →](https://deploy.workers.cloudflare.com/?url=https://github.com/deepaksp/YTPipeExtractor)**
+
 A tiny Cloudflare Worker that returns YouTube stream links as JSON, built with
 [**youtubei.js**](https://ytjs.dev) (YouTube.js) and its official
 `youtubei.js/cf-worker` build.
@@ -65,13 +69,17 @@ It works in a browser, `<video>`, VLC, mpv, ffmpeg, etc.
 
 ### Option A - one click (Deploy to Cloudflare button)
 
-```md
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/deepaksp/YTPipeExtractor)
-```
 
 Click it, sign in to Cloudflare, and confirm. Cloudflare clones
 `https://github.com/deepaksp/YTPipeExtractor`, installs dependencies, and
 deploys the Worker.
+
+Button markdown, if you want to reuse it:
+
+```md
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/deepaksp/YTPipeExtractor)
+```
 
 ### Option B - Wrangler CLI
 
